@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero constant coefficient permits formal substitution. The first two positive degrees are seeded, and the recurrence first applies in degree three.",
+      "clause": "integer-normalization",
+      "conclusion": "The three equalities constrain the series whose ordinary coefficients enter the parity equivalence at positive indices.",
+      "definitions": "PowerSeries over the integers models the generating function. Its constant coefficient and coefficients in degrees one and two match the source seed.",
+      "dependencies": "Lean uses constantCoeff and coeff to extract the prescribed degrees. The upstream uniqueness result takes these three equalities.",
+      "hypotheses": "Revision 10 lines 8 and 23–24 supply zero, one, one. The frozen manuscript and Lean require each of those coefficients exactly.",
+      "nonvacuity": "The fixed generating_equation witnesses an integer series satisfying all three seeds and the complete family of adjacent-iterate equalities.",
+      "quantifiers": "The outer universal binder ranges over integer formal power series. Three equalities qualify the admissible series in fixed degrees.",
+      "scope_and_credit": "Hanna’s OEIS example and program supply the initial data. Trureturing supplies the existence and uniqueness results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case returns the indeterminate. The first successor evaluates that identity at the original series.",
+      "clause": "composition",
+      "conclusion": "Nat.rec produces the compositional iterate used at both counts in the defining coefficient equality.",
+      "definitions": "The zero iterate is the identity series. The successor substitutes the fixed input series into the previous iterate, as in OEIS line 5.",
+      "dependencies": "The target uses PowerSeries.X and PowerSeries.subst. The solution identifies the recursion with the fixed upstream iterate.",
+      "hypotheses": "The original series has zero constant coefficient, allowing formal substitution over the integers at each step.",
+      "nonvacuity": "The recursion starts at an explicit identity and supplies a successor for every natural iteration count of an admissible series.",
+      "quantifiers": "The iteration is defined for zero and every natural successor. The recursion determines the iterate for each count of a given series.",
+      "scope_and_credit": "Hanna’s entry defines the iterations. The adapting solution provides the formal bridge to the Trureturing definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree three is the first constrained degree, comparing iterates three and two. Every predecessor in this range is represented by natural subtraction.",
+      "clause": "adjacent-iterate-constraint",
+      "conclusion": "The members of each required adjacent pair share the indicated coefficient. This family of equalities is a hypothesis of the parity conjecture.",
+      "definitions": "Both sides extract the coefficient in degree n. The iterates used are those numbered n and n minus one.",
+      "dependencies": "The equality uses compositional recursion and PowerSeries.coeff. The upstream generating_unique takes the same family of equalities.",
+      "hypotheses": "The equality from OEIS line 5 is imposed throughout the range strictly greater than two, alongside the three initial coefficients.",
+      "nonvacuity": "The fixed generating_equation witnesses all these equalities for the series with the prescribed normalization.",
+      "quantifiers": "For every natural number greater than two, the same number fixes the coefficient degree and the later iteration count.",
+      "scope_and_credit": "The recurrence is Hanna’s defining constraint. The related A395842 diagonal readout has its own independent parity assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the ordinary coefficient is one. At index two the ordinary coefficient remains one and the second iterate has quadratic coefficient two.",
+      "clause": "ordinary-coefficient",
+      "conclusion": "Odd applies to the ordinary integer coefficient of G. The right side tests whether its index is a power of two.",
+      "definitions": "Revision 10 line 24 returns the coefficient of the generating series itself. Lean likewise applies coeff directly to G.",
+      "dependencies": "The fixed DiagonalOrdinaryParity.result uses the ordinary coefficient of generatingSeries. The solution uses generating_unique to transfer it to G.",
+      "hypotheses": "The series whose coefficient is extracted is the same integer series subject to the initial data and the adjacent-iterate condition.",
+      "nonvacuity": "The source example lists ordinary coefficients and iterates. The fixed existence result gives an integer generating series with the prescribed data.",
+      "quantifiers": "There is an ordinary coefficient of the given series in each positive degree, and the conjecture addresses every such coefficient.",
+      "scope_and_credit": "Hanna’s A177775 is the ordinary coefficient sequence. Its line 19 assigns the iteration table’s main diagonal to A395842.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first coefficient is one. Exponent zero witnesses the power of two at this first index, which the source includes.",
+      "clause": "positive-index-parity",
+      "conclusion": "The Lean biconditional asserts oddness at power-of-two indices and requires every odd ordinary coefficient to have such an index.",
+      "definitions": "Odd denotes integer oddness, and two to a natural exponent gives the power-of-two condition on the natural index.",
+      "dependencies": "The fixed DiagonalOrdinaryParity.result has the same equivalence at every positive index, and the uniqueness theorem identifies the input series.",
+      "hypotheses": "The conclusion uses the normalized integer series satisfying all adjacent-iterate constraints. It starts at index one, as recorded by the offset.",
+      "nonvacuity": "The index one and the fixed series supply a concrete boundary instance. The upstream theorem applies throughout the positive domain.",
+      "quantifiers": "The index ranges over all positive natural numbers. The existential power-of-two exponent ranges over natural numbers and includes zero.",
+      "scope_and_credit": "Hanna posed the full equivalence in his May 19, 2026 A177775 comment. The fixed Trureturing Blueprint records its proof as Theorem 1.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d27b0c8a5855c7aa2462c29d27054f1760ad5acb8561e34751b1bff799e05820",
+  "repository": "lean4human/L4H-20261210-221736-47D1-HannaA177775OrdinaryCoefficientParity",
+  "reviewer_operation": "site-review-4uRWzKuoZIZLJfGo2wk3_yF8GNsxmdR4fB2wwryUJmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 10 of OEIS A177775 supplies the complete source. Line 5 defines the iterates and the adjacent-iterate condition, line 6 states Hanna’s parity conjecture, lines 8 and 23–24 specify the initial coefficients and the ordinary coefficient readout, and line 29 starts indices at one. The five anchored clauses cover the normalized series, the iteration, its defining equalities, the ordinary coefficients and both directions of the equivalence. The manuscript’s uniqueness sentence describes the source construction. The fixed upstream existence and uniqueness results justify that description, and the frozen challenge asks for the parity equivalence.",
+  "source_digest": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G\\in\\mathbb{Z}[[X]]$ have $[X^0]G=0$ and $[X]G=[X^2]G=1$.",
+      "id": "integer-normalization",
+      "lean_fragment": "  ∀ G : PowerSeries ℤ,\n    PowerSeries.constantCoeff G = 0 →\n    PowerSeries.coeff 1 G = 1 →\n    PowerSeries.coeff 2 G = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its compositional iterates by\n$$\nG^{[0]}(X)=X,\\qquad G^{[m+1]}(X)=G^{[m]}(G(X))\\quad(m\\in\\mathbb{N}).\n$$",
+      "id": "composition",
+      "lean_fragment": "    (let iterated : ℕ → PowerSeries ℤ :=\n       Nat.rec (motive := fun _m => PowerSeries ℤ)\n         PowerSeries.X (fun _m F => F.subst G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require that for every natural number $n>2$,\n$$\n[X^n]G^{[n]}=[X^n]G^{[n-1]}.\n$$",
+      "id": "adjacent-iterate-constraint",
+      "lean_fragment": "     ∀ n : ℕ, 2 < n →\n       PowerSeries.coeff n (iterated n) = PowerSeries.coeff n (iterated (n - 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=[X^n]G$ be the ordinary coefficients of the integer power series $G$ defined below.",
+      "id": "ordinary-coefficient",
+      "lean_fragment": "      (Odd (PowerSeries.coeff n G) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=[X^n]G$ be the ordinary coefficients of the integer power series $G$ defined below. Prove that for every natural number $n\\ge 1$,\n$$\n\\operatorname{Odd}(a(n)) \\iff \\exists k\\in\\mathbb{N},\\quad n=2^k.\n$$",
+      "id": "positive-index-parity",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n →\n      (Odd (PowerSeries.coeff n G) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-644290033869fe23ad27e0342688c23a459e1f92",
+  "reading": {
+    "en": {
+      "contribution": "The proposition characterizes the odd ordinary coefficients exactly by the powers of two, including index one, for the integer series with the prescribed initial coefficients and all of the adjacent-iterate equalities.",
+      "credit": "Paul D. Hanna proposed the conjecture in the May 19, 2026 comment in OEIS A177775. Trureturing supplies the formal proof at Theorem 1.1 of the fixed Blueprint.",
+      "motivation": "The normalized integer power series is defined through matching coefficients in consecutive compositional iterates. Hanna asks for a parity description of the coefficients of the series itself at every positive index.",
+      "statement": "Let $a(n)=[X^n]G$ be the ordinary coefficients of the integer power series $G$ defined below. Prove that for every natural number $n\\ge 1$,\n$$\n\\operatorname{Odd}(a(n)) \\iff \\exists k\\in\\mathbb{N},\\quad n=2^k.\n$$",
+      "title": "Hanna’s parity conjecture for the ordinary coefficients of OEIS A177775"
+    },
+    "zh": {
+      "contribution": "命题刻画了满足给定初值及全部相邻迭代等式的整系数级数。普通系数为奇数恰好发生在下标是二的幂时，其中包括第一项。",
+      "credit": "Paul D. Hanna 在 OEIS A177775 的 2026 年 5 月 19 日评论中提出猜想。Trureturing 给出了固定 Blueprint 定理 1.1 对应的形式化证明。",
+      "motivation": "这个归一化的整系数形式幂级数由相邻两次复合迭代的指定系数相等来定义。Hanna 问的是该级数本身每个正下标的普通系数具有怎样的奇偶性。",
+      "statement": "设 $a(n)=[X^n]G$ 是下述整系数形式幂级数 $G$ 的普通系数。证明对每个自然数 $n\\ge 1$，\n$$\n\\operatorname{Odd}(a(n)) \\iff \\exists k\\in\\mathbb{N},\\quad n=2^k.\n$$",
+      "title": "Hanna 关于 OEIS A177775 普通系数的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221736-47D1-HannaA177775OrdinaryCoefficientParity",
+  "review_scope": {
+    "boundary_cases": "The identity is the zeroth iterate. The initial coefficients cover degrees zero, one and two. The adjacent-iterate condition starts in degree three. The parity equivalence includes degree one, which is two to the zeroth power.",
+    "correspondence": {
+      "conclusion": "The target asserts both implications between oddness of the ordinary integer coefficient and being a power of two with a natural exponent, for each positive natural index.",
+      "correspondence": "The frozen Lean proposition quantifies over every integer series satisfying the normalization and compositional constraints. The fixed upstream generating_equation and generating_unique witness and identify the unique series described by the source.",
+      "definitions": "The normalized integer series comes from the generating function of line 5 and the coefficients and revised program of lines 8 and 23–24. The iteration starts at the identity series and advances by substitution into the preceding iterate.",
+      "hypotheses": "The zero, first and second coefficients have values zero, one and one. At each natural index strictly greater than two, the coefficients in that degree of the iterates numbered by that index and its predecessor agree.",
+      "reviewer": "site-review-4uRWzKuoZIZLJfGo2wk3_yF8GNsxmdR4fB2wwryUJmA",
+      "scope": "The proposition covers the complete A177775 comment for its normalized series and all its positive indices. A395842 concerns the diagonal of the iteration table and has a separate parity assertion.",
+      "source_statement": "OEIS A177775 revision 10, line 6, asks whether the ordinary coefficient at an index is odd exactly when that index is a power of two. The first offset on line 29 places the conjecture at all positive indices."
+    },
+    "dependencies": "Formal substitution uses the zero constant coefficient. The fixed generating_equation and generating_unique connect the hypotheses with the normalized series. The fixed DiagonalOrdinaryParity.result supplies both parity implications.",
+    "domains": "The coefficient ring is the integers. Iteration counts, coefficient indices and power-of-two exponents are natural numbers. Parity concerns the ordinary integer coefficient.",
+    "nonvacuity": "The source starts its recursive program with three specified coefficients. Upstream generating_equation certifies existence and generating_unique identifies each witness with the normalized integer series.",
+    "preparer": "site-publication-644290033869fe23ad27e0342688c23a459e1f92",
+    "reviewer": "site-review-4uRWzKuoZIZLJfGo2wk3_yF8GNsxmdR4fB2wwryUJmA",
+    "source_sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f",
+    "target_digest": "35a1393f7963859f5979b30c4421e766151349d90b253636c0b6c3eb47543db7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A177775. Revision 10, line 6 (conjecture comment dated May 19, 2026). The definition and seeds are on lines 5 and 23–24, and the offset is on line 29.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna 提出猜想，Trureturing 给出形式化证明。 Paul D. Hanna posed the conjecture. Trureturing supplied the formal proof.",
+    "revision": "644290033869fe23ad27e0342688c23a459e1f92",
+    "sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f"
+  },
+  "source_digest": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f",
+  "sources": {
+    "README.md": {
+      "sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ G : PowerSeries ℤ,\n    PowerSeries.constantCoeff G = 0 →\n    PowerSeries.coeff 1 G = 1 →\n    PowerSeries.coeff 2 G = 1 →\n    (let iterated : ℕ → PowerSeries ℤ :=\n       Nat.rec (motive := fun _m => PowerSeries ℤ)\n         PowerSeries.X (fun _m F => F.subst G)\n     ∀ n : ℕ, 2 < n →\n       PowerSeries.coeff n (iterated n) = PowerSeries.coeff n (iterated (n - 1))) →\n    ∀ n : ℕ, 1 ≤ n →\n      (Odd (PowerSeries.coeff n G) ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "35a1393f7963859f5979b30c4421e766151349d90b253636c0b6c3eb47543db7"
+  },
+  "target_id": "proposition"
+}
