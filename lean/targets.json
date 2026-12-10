@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221736-47D1-HannaA177775OrdinaryCoefficientParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=[X^n]G$ be the ordinary coefficients of the integer power series $G$ defined below. Prove that for every natural number $n\\ge 1$,\n$$\n\\operatorname{Odd}(a(n)) \\iff \\exists k\\in\\mathbb{N},\\quad n=2^k.\n$$",
+          "title": "Hanna’s parity conjecture for the ordinary coefficients of OEIS A177775",
+          "value": "This proposition determines the parity of every positive-index ordinary coefficient of the integer series defined by the adjacent-iterate condition."
+        },
+        "zh": {
+          "statement": "设 $a(n)=[X^n]G$ 是下述整系数形式幂级数 $G$ 的普通系数。证明对每个自然数 $n\\ge 1$，\n$$\n\\operatorname{Odd}(a(n)) \\iff \\exists k\\in\\mathbb{N},\\quad n=2^k.\n$$",
+          "title": "Hanna 关于 OEIS A177775 普通系数的奇偶性猜想",
+          "value": "该命题确定了由相邻迭代系数相等条件定义的整系数级数中每个正下标普通系数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A177775. Revision 10, line 6 (conjecture comment dated May 19, 2026). The definition and seeds are on lines 5 and 23–24, and the offset is on line 29.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna 提出猜想，Trureturing 给出形式化证明。 Paul D. Hanna posed the conjecture. Trureturing supplied the formal proof.",
+        "revision": "644290033869fe23ad27e0342688c23a459e1f92",
+        "sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f"
+      },
+      "state": "preparing",
+      "target_digest": "35a1393f7963859f5979b30c4421e766151349d90b253636c0b6c3eb47543db7"
+    }
+  }
 }
