@@ -24,6 +24,30 @@
           "value": "该命题确定了由相邻迭代系数相等条件定义的整系数级数中每个正下标普通系数的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity is the zeroth iterate. The initial coefficients cover degrees zero, one and two. The adjacent-iterate condition starts in degree three. The parity equivalence includes degree one, which is two to the zeroth power.",
+        "correspondence": {
+          "conclusion": "The target asserts both implications between oddness of the ordinary integer coefficient and being a power of two with a natural exponent, for each positive natural index.",
+          "correspondence": "The frozen Lean proposition quantifies over every integer series satisfying the normalization and compositional constraints. The fixed upstream generating_equation and generating_unique witness and identify the unique series described by the source.",
+          "definitions": "The normalized integer series comes from the generating function of line 5 and the coefficients and revised program of lines 8 and 23–24. The iteration starts at the identity series and advances by substitution into the preceding iterate.",
+          "hypotheses": "The zero, first and second coefficients have values zero, one and one. At each natural index strictly greater than two, the coefficients in that degree of the iterates numbered by that index and its predecessor agree.",
+          "reviewer": "site-review-4uRWzKuoZIZLJfGo2wk3_yF8GNsxmdR4fB2wwryUJmA",
+          "scope": "The proposition covers the complete A177775 comment for its normalized series and all its positive indices. A395842 concerns the diagonal of the iteration table and has a separate parity assertion.",
+          "source_statement": "OEIS A177775 revision 10, line 6, asks whether the ordinary coefficient at an index is odd exactly when that index is a power of two. The first offset on line 29 places the conjecture at all positive indices."
+        },
+        "dependencies": "Formal substitution uses the zero constant coefficient. The fixed generating_equation and generating_unique connect the hypotheses with the normalized series. The fixed DiagonalOrdinaryParity.result supplies both parity implications.",
+        "domains": "The coefficient ring is the integers. Iteration counts, coefficient indices and power-of-two exponents are natural numbers. Parity concerns the ordinary integer coefficient.",
+        "evidence": {
+          "audit_sha256": "16125f26461881bbb1f06cb39b59dd22cfe3a0b9293802eeb576a18877a20085",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d27b0c8a5855c7aa2462c29d27054f1760ad5acb8561e34751b1bff799e05820"
+        },
+        "nonvacuity": "The source starts its recursive program with three specified coefficients. Upstream generating_equation certifies existence and generating_unique identifies each witness with the normalized integer series.",
+        "preparer": "site-publication-644290033869fe23ad27e0342688c23a459e1f92",
+        "reviewer": "site-review-4uRWzKuoZIZLJfGo2wk3_yF8GNsxmdR4fB2wwryUJmA",
+        "source_sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f",
+        "target_digest": "35a1393f7963859f5979b30c4421e766151349d90b253636c0b6c3eb47543db7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "644290033869fe23ad27e0342688c23a459e1f92",
         "sha256": "4abe8e705344b34bf815d29fad6889b0f8eb6c01f17731334c25799406cc646f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35a1393f7963859f5979b30c4421e766151349d90b253636c0b6c3eb47543db7"
     }
   }
